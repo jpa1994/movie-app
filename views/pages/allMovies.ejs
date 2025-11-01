@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<main class="main" id="main">
+    <div class="container">
+        <div class="row">
+            <div class="col align-self-end">
+                <% if (prev != null) { %>
+                    <a href="/movies/<%= endpoint %>?page=<%= prev %>">prev</a>
+                <% } %>
+
+                <% if (next != null) { %>
+                    <a href="/movies/<%= endpoint %>?page=<%= next %>">next</a>
+                <% } %>
+            </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+        <% data.forEach(movie => { %>
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h2 class="card-title">
+                            <figure>
+                                <img src="<%= movie.posterURL %>" alt="Movie poster of <%= movie.title %>" class="img-fluid">
+                            </figure>
+                            <%= movie.title %>
+                        </h2>
+                    </div>
+                    <div class="card-footer">
+                        <p class="card-text">
+                             Click
+                             <a href="/movies/<%= endpoint %>/<%= movie.id %>" class="movie-length">here</a>
+                             for more information!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+
+
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>

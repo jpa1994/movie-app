@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<main class="main" id="main">
+    <div class="container">
+        <div class="row">
+            <div class="col-2">
+                <% if (id != 1) { %>
+                    <p class="prev-text">
+                        <a href="/movies/<%= endpoint %>/<%= prev %>" class="prev-length">
+                            &lt;prev
+                        </a>
+                    </p>
+                <% } %>
+            </div>
+            <div class="col-8">
+                <figure>
+                    <img src="<%= img %>" alt='Poster of <%= title %>' class="d-block img-fluid mx-auto rounded">
+                    <figcaption class="display-1 text-center"><%= title %></figcaption>
+                </figure>
+                <p class="text-center">
+                    <a href="<%= imdbLink %>">Imdb page</a>
+                </p>
+            </div>
+            <div class="col-2">
+                <% if (id != 388) { %>
+                    <p class="next-text">
+                        <a href="/movies/<%= endpoint %>/<%= next %>" class="next-length">
+                            next&gt;
+                        </a>
+                    </p>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</main>
+
+<%- include('../partials/footer') %>
